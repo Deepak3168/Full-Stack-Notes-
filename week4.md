@@ -912,6 +912,85 @@ team_a.show()                # Lions: Ravi, Sita
 del team_a                   # team is gone...
 print(ravi.name)             # ...but Ravi still exists ✅
 ```
+## **13. Association ("USES-A")**
+
+### **Real-life idea**
+
+A **Student uses a Library.** A **Doctor treats a Patient.** A **Driver drives a Car.**
+
+The student is not a library, and the library is not a part of the student. They are independent entities that interact with each other.
+
+> **Association = A relationship between two independent classes where one object uses or interacts with another object. Both objects can exist independently.**
+
+### **Example: Student and Library**
+
+```
+class Library:    def __init__(self, name):        self.name = name    def borrow_book(self, book):        print(f"Borrowing {book} from {self.name}")class Student:    def __init__(self, name):        self.name = name    def study(self, library, book):        print(f"{self.name} visits the library.")        library.borrow_book(book)# Creating independent objectsstudent = Student("Deepak")library = Library("Central Library")# Student USES the Librarystudent.study(library, "Python Basics")
+```
+
+**Output:**
+
+```
+Deepak visits the library.
+Borrowing Python Basics from Central Library
+```
+
+Notice:
+
+- The `Student` class does not create the `Library` object.
+- The `Library` object exists independently.
+- The student simply uses the library when needed.
+- Destroying the student does not destroy the library.
+
+### **Another example: Driver and Car**
+
+```
+class Car:    def __init__(self, brand):        self.brand = brand    def drive(self):        print(f"{self.brand} is moving...")class Driver:    def __init__(self, name):        self.name = name    def drive_car(self, car):        print(f"{self.name} is driving.")        car.drive()# Independent objectscar = Car("BMW")driver = Driver("Rahul")# Driver USES the Cardriver.drive_car(car)
+```
+
+**Output:**
+
+```
+Rahul is driving.
+BMW is moving...
+```
+
+### **Association vs Composition vs Inheritance**
+
+| Concept     | Relationship | Example            |
+| ----------- | ------------ | ------------------ |
+| Inheritance | IS-A         | Dog is an Animal   |
+| Composition | HAS-A        | Computer has a CPU |
+| Association | USES-A       | Driver uses a Car  |
+
+### **Types of Association**
+
+Association can also describe different relationship patterns:
+
+1. **One-to-One:** One person has one passport.
+2. **One-to-Many:** One teacher teaches many students.
+3. **Many-to-Many:** Many students enroll in many courses.
+
+### **Why use Association?**
+
+Association helps us design independent classes that communicate with each other without tightly coupling their lifecycles.
+
+For example, a `PaymentService` can use a `PaymentGateway` without owning or creating the gateway itself.
+
+### **🧪 Try it**
+
+Build a `Doctor` class and a `Patient` class.
+
+Requirements:
+
+1. Create a `Doctor` with a name and specialization.
+2. Create three independent `Patient` objects.
+3. Add a `treat_patient(patient)` method to the Doctor.
+4. Pass each patient to the doctor.
+5. Print which doctor is treating which patient.
+
+**Challenge:** Can you make two different doctors treat the same patient without recreating the patient object?
+
 
 ### Composition vs Aggregation (the one-minute difference)
 
