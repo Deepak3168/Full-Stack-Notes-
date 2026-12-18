@@ -923,11 +923,31 @@ The student is not a library, and the library is not a part of the student. They
 > **Association = A relationship between two independent classes where one object uses or interacts with another object. Both objects can exist independently.**
 
 ### **Example: Student and Library**
+```python
+class Car:
+    def __init__(self, brand):
+        self.brand = brand
 
-```
-class Library:    def __init__(self, name):        self.name = name    def borrow_book(self, book):        print(f"Borrowing {book} from {self.name}")class Student:    def __init__(self, name):        self.name = name    def study(self, library, book):        print(f"{self.name} visits the library.")        library.borrow_book(book)# Creating independent objectsstudent = Student("Deepak")library = Library("Central Library")# Student USES the Librarystudent.study(library, "Python Basics")
-```
+    def drive(self):
+        print(f"{self.brand} is moving...")
 
+
+class Driver:
+    def __init__(self, name):
+        self.name = name
+
+    def drive_car(self, car):
+        print(f"{self.name} is driving.")
+        car.drive()
+
+
+# Independent objects
+car = Car("BMW")
+driver = Driver("Rahul")
+
+# Driver USES the Car
+driver.drive_car(car)
+```
 **Output:**
 
 ```
