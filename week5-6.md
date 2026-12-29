@@ -1,11 +1,4 @@
-# Creates
-
-
--- ==========================================
--- SCHOOL MANAGEMENT DATABASE
--- PostgreSQL
--- ==========================================
-
+# Create 
 ```sql
 
 CREATE TABLE Students (
